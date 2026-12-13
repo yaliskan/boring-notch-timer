@@ -10,6 +10,8 @@ Deze versie is op 5 november 2026 gebouwd en getest op een MacBook Pro M4 met ma
 
 ## Wat kunnen de nieuwe tabbladen?
 
+**Bestanden converteren**: rechtermuisklik op een bestand in de Shelf > **Convert to**. Afbeeldingen naar JPEG/PNG/HEIC/TIFF/PDF, PDF naar afbeeldingen per pagina, video naar MP4 of alleen audio, audio naar M4A. Het resultaat verschijnt als nieuw item in de Shelf.
+
 **Tabbladen verslepen**: hou een tabje een kwart seconde ingedrukt, sleep het naar een andere plek en laat los. De volgorde wordt onthouden.
 
 **Timer**

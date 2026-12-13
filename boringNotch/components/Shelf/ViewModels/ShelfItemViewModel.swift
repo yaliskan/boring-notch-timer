@@ -319,6 +319,22 @@ final class ShelfItemViewModel: ObservableObject {
 
         menu.addItem(NSMenuItem.separator())
         addMenuItem(title: "Share…")
+
+        // Convert to… (Timer/System build): one clear place for all conversions.
+        if selectedItems.count == 1, let convertURL = item.fileURL, !isDirectory(convertURL) {
+            let targets = FileConverterService.targets(for: convertURL)
+            if !targets.isEmpty {
+                let convertMenu = NSMenuItem(title: "Convert to", action: nil, keyEquivalent: "")
+                let convertSubmenu = NSMenu()
+                for target in targets {
+                    let mi = NSMenuItem(title: target.title, action: nil, keyEquivalent: "")
+                    mi.representedObject = "__CONVERT__:" + target.rawValue
+                    convertSubmenu.addItem(mi)
+                }
+                convertMenu.submenu = convertSubmenu
+                menu.addItem(convertMenu)
+            }
+        }
         
         // Add image processing options for image files grouped under "Image Actions"
         let imageURLs = selectedFileURLs.filter { ImageProcessingService.shared.isImageFile($0) }
@@ -417,6 +433,12 @@ final class ShelfItemViewModel: ObservableObject {
 
             if let marker = sender.representedObject as? String, marker == "__OTHER__" {
                 openWithPanel()
+                return
+            }
+
+            if let marker = sender.representedObject as? String, marker.hasPrefix("__CONVERT__:"),
+               let target = FileConverterService.Target(rawValue: String(marker.dropFirst("__CONVERT__:".count))) {
+                FileConverterService.convert(item, to: target)
                 return
             }
 
